@@ -13,7 +13,7 @@ export default function SearchBar() {
 
   useEffect(() => {
     const windowMidHeight = window.innerHeight / 2;
-    setTargetY(-(windowMidHeight - 50));
+    setTargetY(-(windowMidHeight - 300));
   }, []);
 
   const handleSearch = async () => {
