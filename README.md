@@ -1,46 +1,75 @@
-# Astro Starter Kit: Basics
+# 🎵 Spotify Artist Visualizer
+
+Une petite app web qui permet de rechercher un artiste et d'afficher ses infos en un clin d'œil : genre musical, pays d'origine, années d'activité et bien plus.
+
+Construit avec **Astro** + **React** + **Motion**, et alimenté par l'API [TheAudioDB](https://www.theaudiodb.com/).
+
+---
+
+## 🚀 Démarrage rapide
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+L'app tourne sur **http://localhost:4321** par défaut.
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## 📁 Structure du projet
 
-```text
+```
 /
 ├── public/
 │   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+├── src/
+│   ├── assets/          # Images et SVGs
+│   ├── components/      # Composants React et Astro
+│   │   ├── SearchBar.jsx
+│   │   └── Button.jsx
+│   ├── layouts/
+│   │   └── Layout.astro
+│   ├── models/
+│   │   └── artist.ts    # Modèle de données Artist
+│   ├── motions/         # Animations Motion
+│   ├── pages/
+│   │   ├── index.astro
+│   │   └── Home.astro
+│   └── services/
+│       └── call-api.ts  # Appels à TheAudioDB
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+---
 
-## 🧞 Commands
+## 🔑 Variables d'environnement
 
-All commands are run from the root of the project, from a terminal:
+Crée un fichier `.env` à la racine du projet :
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```env
+PUBLIC_API_KEY=ta_clé_api_theaudiodb
+```
 
-## 👀 Want to learn more?
+> Sans clé, l'app utilise automatiquement la clé publique de test (`123`), qui peut être limitée.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+---
+
+## 🛠️ Commandes disponibles
+
+| Commande             | Action                                      |
+| :------------------- | :------------------------------------------ |
+| `npm install`        | Installe les dépendances                    |
+| `npm run dev`        | Lance le serveur de dev sur `localhost:4321`|
+| `npm run build`      | Build le site dans `./dist/`                |
+| `npm run preview`    | Prévisualise le build en local              |
+| `npm run pretty`     | Formate le code avec Prettier               |
+
+---
+
+## 🧰 Stack technique
+
+- [Astro](https://astro.build) — framework principal
+- [React](https://react.dev) — composants interactifs
+- [Motion](https://motion.dev) — animations fluides
+- [TheAudioDB API](https://www.theaudiodb.com/api_guide.php) — données musicales
